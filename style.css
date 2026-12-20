@@ -639,8 +639,9 @@ body{background:transparent}
 }
 
 /* Let taps play the name wave without opening touch text lookup. */
+[data-caption]::before{content:attr(data-caption)}
 #home h1 .letterform[data-glyph]::before{content:attr(data-glyph)}
 @media (any-pointer:coarse),(hover:none){
  #home h1{pointer-events:auto;touch-action:pan-y pinch-zoom}
- #home h1,#home h1 *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+ :is(h1,h2,h3,h4,h5,h6,summary,.kicker,.playerhead),:is(h1,h2,h3,h4,h5,h6,summary,.kicker,.playerhead) *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 }
