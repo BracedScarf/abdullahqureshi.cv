@@ -623,7 +623,7 @@ html,dialog{scrollbar-gutter:stable}
 /* Keep solid paint behind moving content when a fling outruns tile raster. */
 html{background:#98cfff;overscroll-behavior-y:none}
 body{background:transparent}
-#home{--backplate:var(--wash)}
+
 #work{--backplate:#ccf978}
 #work .project{--backplate:var(--surface)}
 #skills{--backplate:#ffe198}
@@ -632,8 +632,10 @@ body{background:transparent}
 :is(#home,#work,#work .project,#skills,#contact){position:relative;isolation:isolate}
 :is(#home,#work,#work .project,#skills,#contact)::before{
  content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;
- background:var(--backplate);transform:translateZ(0)
+ background-color:var(--backplate);transform:translateZ(0)
 }
+/* Hold the last painted color behind the expanding character wipe. */
+#home[data-cast]::before{background-color:inherit}
 @media (pointer:coarse){
  nav.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fffdf1f5!important}
 }
