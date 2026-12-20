@@ -600,3 +600,11 @@ dialog{height:min(86svh,752px)}
 #work .node,#work .modes button,#work .prompts button{pointer-events:auto;touch-action:manipulation;cursor:pointer}
 #work .node{z-index:3}
 #work :is(.modes,.prompts) i,#work .node:after,#work .node:before{pointer-events:none}
+
+#case{transform-origin:center top}
+#work .node:active,#work .modes button:active,#work .prompts button:active{scale:.97}
+#work #db{font-variant-numeric:tabular-nums;display:inline-block;min-width:2ch;text-align:right}
+@media(hover:none),(pointer:coarse){#work :is(.modes,.prompts) button:hover:not([aria-pressed=true]){background:transparent}}
+
+/* Keep page and chapter geometry stable while scrolling is locked. */
+html,dialog{scrollbar-gutter:stable}
