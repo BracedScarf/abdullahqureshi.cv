@@ -678,3 +678,17 @@ body{background:transparent}
 
 /* Repeated disclosure clicks should never start word or paragraph selection. */
 :is(#skills summary,.reveal),:is(#skills summary,.reveal) *{-webkit-user-select:none;user-select:none}
+/* Touch readers keep every project in a permanent slot. Only the tint travels. */
+.reader-choices button{gap:0}
+.reader-choices button img{min-width:39px;max-width:39px}
+@media(max-width:500px),(max-height:500px){
+ .reader-choices button img{min-width:36px;max-width:36px}
+}
+@media(pointer:coarse),(hover:none),(max-width:500px){
+ .reader-choices{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:min(100%,330px);background:#18132009;border-radius:19px}
+ .reader-choices::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:33.333333%;border-radius:19px;background:var(--cover);transform:translateX(var(--slot,0%));transition:transform .26s cubic-bezier(.25,.78,.25,1),background-color .22s}
+ .reader-choices button,.reader-choices button[aria-pressed=true]{background:none;flex-direction:column;justify-content:center;gap:0;padding:4px 0 6px;border-radius:19px;height:56px;transition:none;scale:1}
+ .reader-choices button img{width:32px;min-width:32px;max-width:32px;height:32px;transform:none;transition:none}
+ .reader-choices button span,.reader-choices button[aria-pressed=true] span{display:block;flex:none;width:100%;font-size:clamp(10px,2.9vw,12px);line-height:14px;text-align:center;opacity:1;transition:none}
+ .reader-bar .close{flex:none}
+}
