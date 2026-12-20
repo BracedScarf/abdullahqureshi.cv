@@ -662,3 +662,13 @@ body{background:transparent}
  display:block;opacity:1;transform:none;transition:none
 }
 #skills summary::after{transition:rotate .26s ease-out}
+
+#skills .skill-fold{overflow:hidden}
+
+.spoken-answer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.reply{white-space:pre-wrap}
+.reply>span{position:relative}
+.reply b{position:absolute;left:100%;top:.05em;width:.32em;height:1em;background:currentColor;pointer-events:none}
+.reply.typing b{animation:none}
+
+.reply>.gap-char{display:inline-block;white-space:pre}
