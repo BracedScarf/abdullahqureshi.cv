@@ -654,3 +654,11 @@ body{background:transparent}
  .fold .fold-inner,.fold.expanded>.fold-inner{transform:none;transition:opacity .16s ease-out}
  .reader-choices button:active,.reader-bar .close:active{scale:1}
 }
+
+/* Dividers travel with the next row. The text itself stays at full size. */
+#skills .skills details{border:0;overflow-anchor:none}
+#skills .skills details+details{border-top:1px solid #18132047}
+#skills .skill-fold,#skills .skill-fold .fold-inner{
+ display:block;opacity:1;transform:none;transition:none
+}
+#skills summary::after{transition:rotate .26s ease-out}
