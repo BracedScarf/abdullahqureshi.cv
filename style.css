@@ -548,13 +548,15 @@ dialog{padding:0;isolation:isolate;scrollbar-width:thin;scrollbar-color:#1813204
 .reader-bar{z-index:3;position:sticky;top:0;background:var(--paper);display:flex;align-items:center;gap:8px;justify-content:space-between;padding:18px calc(var(--side) * .65);border-bottom:1px solid #18132019}
 .reader-bar i{position:absolute;height:3px;inset:auto 0 -2px;transform-origin:left;transform:scaleX(var(--read,0));background:var(--pen)}
 .reader-bar .close{position:relative;order:2;float:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
-.reader-choices{display:flex;gap:6px;align-items:center;min-width:0}
-.reader-choices button{display:flex;align-items:center;justify-content:center;border-radius:44px;background:#1813200b;color:var(--pen);padding:3px;min-width:44px;min-height:44px;transition:background .3s}
-.reader-choices button[aria-pressed=true]{background:var(--tab)}
-.reader-choices img{width:39px;height:39px;object-fit:contain;transition:transform .36s cubic-bezier(.17,.9,.27,1.54)}
+/* The selected button borrows a single shared label slot. Its siblings
+   keep their natural icon widths even on interrupted transitions. */
+.reader-choices{display:flex;gap:6px;align-items:center;min-width:0;width:254px}
+.reader-choices button{display:flex;align-items:center;flex:0 0 49px;overflow:hidden;border-radius:44px;background:#1813200b;color:var(--pen);padding:3px 5px;min-width:44px;min-height:44px;transition:background-color .22s,flex-grow .29s cubic-bezier(.32,0,.22,1)}
+.reader-choices button[aria-pressed=true]{background:var(--tab);flex-grow:100}
+.reader-choices img{flex:none;width:39px;height:39px;object-fit:contain;transition:transform .36s cubic-bezier(.17,.9,.27,1.54)}
 @media(hover:hover) and (pointer:fine){.reader-choices button:hover img{transform:scale(1.16) rotate(-9deg)}}
-.reader-choices button span{max-width:0;overflow:hidden;font-size:14px;font-weight:680;white-space:nowrap;opacity:0;transition:max-width .31s var(--ease-out),opacity .19s,padding .27s}
-.reader-choices button[aria-pressed=true] span{max-width:110px;padding:0 13px 0 6px;opacity:1}
+.reader-choices button span{flex:1;min-width:0;overflow:hidden;font-size:14px;font-weight:680;white-space:nowrap;opacity:0;transition:opacity .12s}
+.reader-choices button[aria-pressed=true] span{opacity:1;transition-delay:.07s}
 #case{padding:clamp(24px,3vw,40px) var(--side) 36px}
 #case h3{text-wrap:balance;margin:0 0 24px;font-size:clamp(35px,4.2vw,55px)}
 #case p{text-wrap:pretty;line-height:1.52}
@@ -562,14 +564,15 @@ dialog{padding:0;isolation:isolate;scrollbar-width:thin;scrollbar-color:#1813204
 #case img{width:100%;border-radius:16px;border:1px solid #18132026}
 #case a{scroll-margin-block:120px 24px}
 @media(max-width:500px),(max-height:500px){
- .reader-bar{padding:12px 14px}.reader-choices{gap:4px}
+ .reader-bar{padding:12px 14px}.reader-choices{gap:4px;width:224px}
+ .reader-choices button{flex-basis:44px;padding-inline:4px}
  .reader-choices img{width:36px;height:36px}
  .reader-choices button span{font-size:12px}
- .reader-choices button[aria-pressed=true] span{padding:0 9px 0 3px}
+
  #case p{font-size:16px}
  #case p:last-of-type{padding:14px 16px}
 }
-@media(max-width:355px){.reader-choices button[aria-pressed=true] span{max-width:0;padding:0}}
+@media(max-width:355px){.reader-choices{width:140px}.reader-choices button span{display:none}}
 @media(max-height:410px){.reader-bar{padding-block:6px}dialog{max-height:94svh}#case{padding-block:16px}}
 
 
@@ -580,8 +583,8 @@ dialog{height:min(86svh,752px)}
 
 #case img:has(+.map-credit){margin-bottom:0}#case .map-credit{display:block;background:none;font-size:12px;line-height:1.45;padding:6px 0 12px;font-weight:450}
 
-.reader-choices button:active,.reader-bar .close:active{scale:.97}
-.reader-choices button:focus-visible span{transition:none}
+.reader-bar .close:active{scale:.97}
+
 @media(prefers-reduced-motion:reduce){.reader-choices button:active,.reader-bar .close:active{scale:1}}
 
 .actionable{cursor:pointer}
