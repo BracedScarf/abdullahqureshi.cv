@@ -647,3 +647,10 @@ body{background:transparent}
  #home h1{pointer-events:auto;touch-action:pan-y pinch-zoom}
  :is(h1,h2,h3,h4,h5,h6,summary,.kicker,.playerhead),:is(h1,h2,h3,h4,h5,h6,summary,.kicker,.playerhead) *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 }
+
+/* Use a single moving edge while revealing mobile descriptions. */
+@media (hover:none),(pointer:coarse){
+ .fold{transition:grid-template-rows .28s cubic-bezier(.32,0,.24,1)}
+ .fold .fold-inner,.fold.expanded>.fold-inner{transform:none;transition:opacity .16s ease-out}
+ .reader-choices button:active,.reader-bar .close:active{scale:1}
+}
