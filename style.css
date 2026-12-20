@@ -619,3 +619,21 @@ html,dialog{scrollbar-gutter:stable}
  #work :is(.modes,.prompts) button{transition:none}
  #work :is(.modes,.prompts) button[aria-pressed=true]{background:var(--surface)}
 }
+
+/* Keep solid paint behind moving content when a fling outruns tile raster. */
+html{background:#98cfff;overscroll-behavior-y:none}
+body{background:transparent}
+#home{--backplate:var(--wash)}
+#work{--backplate:#ccf978}
+#work .project{--backplate:var(--surface)}
+#skills{--backplate:#ffe198}
+#contact{--backplate:#c4afff}
+#experience{background:var(--paper);width:100%;padding-inline:max(7%,(100% - 1360px)/2)}
+:is(#home,#work,#work .project,#skills,#contact){position:relative;isolation:isolate}
+:is(#home,#work,#work .project,#skills,#contact)::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;
+ background:var(--backplate);transform:translateZ(0)
+}
+@media (pointer:coarse){
+ nav.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fffdf1f5!important}
+}
