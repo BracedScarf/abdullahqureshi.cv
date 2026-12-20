@@ -160,7 +160,7 @@ html{scroll-padding-bottom:105px}.scene{margin-bottom:0;width:min(86vw,40svh,430
 .signal{position:fixed;left:-5px;top:-5px;pointer-events:none;width:10px;height:10px;background:var(--fire);box-shadow:0 0 14px #ff7732;border-radius:50%;z-index:3;opacity:0}.still .signal{display:none}.still .ring i{opacity:1!important}
 .hint{white-space:nowrap}.still .pilot{cursor:default}.map .node[aria-pressed=true]{font-weight:850;text-decoration:underline;text-underline-offset:2px}
 .role{position:relative}.role:before{content:'';position:absolute;top:-1px;left:0;height:2px;width:60px;background:var(--fire);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}
-.role:hover:before{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){.role:hover:before{transform:scaleX(1)}}
 @media(max-width:380px) and (max-height:610px){.scene{width:30svh}.hint{display:none}.intro .kicker{margin-bottom:6px}.hero{padding-bottom:95px}.lead{font-size:15px}.actions .btn{min-height:45px}}
 @media(min-width:801px) and (max-height:550px){.hero{min-height:520px;padding:84px 0 62px}.scene{width:46%;right:-1%}.telemetry{min-height:55px}header{height:76px}nav{top:13px}h1{font-size:min(7.5vw,80px)}.lead{font-size:16px;margin:14px 0 20px}.btn{min-height:46px}.kicker{margin-bottom:12px}}
 @media(max-width:800px) and (orientation:landscape){.scene{width:43%;margin:auto}.hero{padding:78px 0 96px;flex-direction:row}.intro{width:54%;text-align:left}h1{font-size:7vw}.intro .kicker,.actions{justify-content:flex-start}.lead{margin-left:0}}
@@ -180,12 +180,12 @@ header{height:100px}
 nav.glass{background:#fffdf1b8!important;border:1px solid #ffffff77;box-shadow:0 3px 12px #2116370b,inset 0 1px 2px #fffc;top:24px}
 nav a{color:var(--pen);font-weight:620}
 nav i,.contact.glass,.actions .orange{background:var(--pen);color:white;box-shadow:none;border:0}
-nav a:hover{color:#37337a}nav [aria-current]:hover{color:white}
+@media(hover:hover) and (pointer:fine){nav a:hover{color:#37337a}nav [aria-current]:hover{color:white}}
 #motion,#sound{color:var(--pen)}
 #sound[aria-pressed=true] span{color:#5b1987}
-.contact.glass:hover,.actions .orange:hover{background:#342556}
+@media(hover:hover) and (pointer:fine){.contact.glass:hover,.actions .orange:hover{background:#342556}}
 .actions .glass{background:#ffffff46;color:var(--pen);border:1.4px solid #18132060;box-shadow:none}
-.actions .glass:hover{background:var(--paper)}
+@media(hover:hover) and (pointer:fine){.actions .glass:hover{background:var(--paper)}}
 .actions .btn{font-weight:650}
 :focus-visible{outline-color:#671876}
 .hero{min-height:clamp(730px,100svh,1120px);padding:108px 0 120px}
@@ -211,7 +211,7 @@ h1 em{color:var(--pop)}
 .cast button{width:clamp(50px,4.25vw,70px);aspect-ratio:1;border-radius:50%;position:relative}
 .cast button img{width:100%;height:100%;object-fit:contain;pointer-events:none;transition:transform .34s cubic-bezier(.17,.9,.31,1.6)}
 .cast [aria-pressed=true]{background:#fff;border:2px solid var(--pen)}
-.cast button:hover img{transform:translateY(-13%) scale(1.22) rotate(-8deg)}
+@media(hover:hover) and (pointer:fine){.cast button:hover img{transform:translateY(-13%) scale(1.22) rotate(-8deg)}}
 .cast [data-who="0"]{overflow:hidden}
 .doodle,.scene .star{position:absolute;pointer-events:none;animation:drift 2.8s ease-in-out infinite alternate}
 .doodle{width:8%;height:auto;fill:var(--pop);stroke:none}
@@ -268,8 +268,8 @@ html:has(body.still){scroll-behavior:auto}
 #work .story h3{font-size:clamp(44px,6.4vw,98px);margin:14px 0 22px}
 #work .story p{font-size:clamp(17px,1.48vw,23px);font-weight:490;line-height:1.5;max-width:24em;text-wrap:pretty}
 #work .story .btn,#contact #copy{background:var(--pen);color:var(--paper);box-shadow:0 4px 0 #18132038;border:none;min-height:52px;font-weight:680}
-#work .story .btn:hover,#contact #copy:hover{background:#382e4a}
-#work .story .btn:hover svg{transform:rotate(90deg)}
+@media(hover:hover) and (pointer:fine){#work .story .btn:hover,#contact #copy:hover{background:#382e4a}}
+@media(hover:hover) and (pointer:fine){#work .story .btn:hover svg{transform:rotate(90deg)}}
 #work .visual{width:100%;aspect-ratio:auto;padding:0;margin:0;overflow:visible;perspective:none}
 .toy{display:block;pointer-events:none;stroke:none;fill:none;width:100%;height:auto;overflow:visible}
 #work .map,#work .player,#work .terminal{position:relative;aspect-ratio:auto;transform:none;width:min(86%,530px);background:var(--paper);border-radius:36px;box-shadow:0 9px 0 #18132026,0 28px 47px -20px #18132055;overflow:visible}
@@ -303,7 +303,7 @@ html:has(body.still){scroll-behavior:auto}
 #work :is(.modes,.prompts) button{font:670 clamp(12px,1.04vw,16px) Inter,sans-serif;flex:1 0 auto;color:white;height:44px;border-radius:50px;letter-spacing:-.02em;padding-inline:4px}
 #work :is(.modes,.prompts) button:focus-visible{outline-color:#fff;outline-offset:0}
 #work :is(.modes,.prompts) button[aria-pressed=true]{background:var(--surface);color:var(--pen)}
-#work :is(.modes,.prompts) button:hover:not([aria-pressed=true]){background:#ffffff1f}
+@media(hover:hover) and (pointer:fine){#work :is(.modes,.prompts) button:hover:not([aria-pressed=true]){background:#ffffff1f}}
 #work .listen{text-align:center;font-size:15px;margin-top:15px}
 #work :is(.player,.terminal) small{font-size:11px;text-transform:none;color:#d6cfdf;margin:6px 0 0;text-align:center}
 #work .terminal{background:var(--pen);color:var(--paper);rotate:3deg;margin-top:14%;box-shadow:0 9px 0 #b73d78,0 26px 45px -18px #81195080}
@@ -340,7 +340,7 @@ html:has(body.still){scroll-behavior:auto}
 #contact .letter{position:absolute;right:0;top:0;width:32%}
 #contact .links{font-weight:700;border-color:#18132050}
 #contact .mail a{font-weight:610}
-#contact a:hover{color:inherit;text-decoration:underline;text-underline-offset:5px}
+@media(hover:hover) and (pointer:fine){#contact a:hover{color:inherit;text-decoration:underline;text-underline-offset:5px}}
 #contact #copy{width:46px;min-height:46px}
 #contact output{color:inherit}
 .still :is(#work,#experience,#skills,#contact) *{transition:none!important;animation:none!important}
@@ -390,10 +390,10 @@ h1 .letterform{display:inline-block;font-style:normal;transform-origin:50% 86%;w
 #skills .skills details p{padding-bottom:20px}
 #skills .skills details{border-color:#18132047}
 #skills .learn>div:first-child{transition:rotate .45s var(--ease-out)}
-#skills .learn>div:first-child:hover{rotate:0deg}
+@media(hover:hover) and (pointer:fine){#skills .learn>div:first-child:hover{rotate:0deg}}
 #experience .role .lesson{padding:18px 24px;background:#ffe9ac;color:var(--pen);border-radius:6px 25px 25px;max-width:40em}
 #experience .role small{transition:rotate .3s,scale .25s}
-#experience .role:hover small{rotate:-5deg;scale:1.06}
+@media(hover:hover) and (pointer:fine){#experience .role:hover small{rotate:-5deg;scale:1.06}}
 #experience .role:before{display:none}
 #work .project{scroll-margin-top:-55px}
 #work .project .visual{transform-style:preserve-3d}
@@ -409,7 +409,7 @@ dialog small{display:inline-block;font:640 14px Inter;color:inherit;letter-spaci
 dialog .close,dialog .orange{background:var(--pen);color:#fff;border:0;z-index:1}
 dialog .cover{display:flex;align-items:center;gap:8px}
 dialog .cover img{width:64px!important;rotate:-8deg}
-dialog .cover img:hover{rotate:7deg}
+@media(hover:hover) and (pointer:fine){dialog .cover img:hover{rotate:7deg}}
 dialog :focus-visible{outline-color:#5e18c2}
 #contact .mail a{overflow-wrap:anywhere}
 #contact .links a{min-height:44px}
@@ -476,7 +476,7 @@ nav i{transition:transform .39s cubic-bezier(.2,.78,.2,1),width .31s var(--ease-
 .cast button[aria-pressed=true]{background:transparent;border:0}
 .cast button img{transform:scale(.86)}
 .cast button[aria-pressed=true] img{transform:scale(.94)}
-.cast button:hover img{transform:translateY(-12%) scale(1.11) rotate(-7deg)}
+@media(hover:hover) and (pointer:fine){.cast button:hover img{transform:translateY(-12%) scale(1.11) rotate(-7deg)}}
 .bigword{position:absolute;inset:31% -12% auto;height:40%;display:flex;align-items:center;justify-content:center;font:660 min(14vw,18svh)/1 Fredoka;letter-spacing:-.04em;color:#fff9ee;pointer-events:none;opacity:0;rotate:-7deg}
 @media(max-width:800px){.bigword{font-size:min(24vw,11svh)}}
 @media(max-width:800px) and (max-height:610px){.bigword{font-size:8svh}}
@@ -523,12 +523,14 @@ nav i{transition:transform .39s cubic-bezier(.2,.78,.2,1),width .31s var(--ease-
 #skills .proof{display:flex;align-items:center;gap:9px;margin:15px 2px 5px;padding:4px 16px 4px 5px;width:fit-content;max-width:calc(100% - 6px);background:var(--paper);box-shadow:0 3px 0 #18132030;border-radius:28px;font-size:15px;font-weight:650;line-height:1.2;transition:translate .2s var(--ease-out),box-shadow .2s}
 #skills .proof img{flex:none;object-fit:contain;transition:transform .4s cubic-bezier(.25,.84,.25,1.45);border-radius:50%}
 #skills .proof span:last-child{font-size:1.3em;margin-left:2px;transition:transform .3s}
-#skills .proof:is(:hover,:focus-visible) img{transform:rotate(-13deg) scale(1.14)}
-#skills .proof:is(:hover,:focus-visible) span:last-child{transform:translate(2px,-2px)}
+#skills .proof:focus-visible img{transform:rotate(-13deg) scale(1.14)}
+@media(hover:hover) and (pointer:fine){#skills .proof:is(:hover,:focus-visible) img{transform:rotate(-13deg) scale(1.14)}}
+#skills .proof:focus-visible span:last-child{transform:translate(2px,-2px)}
+@media(hover:hover) and (pointer:fine){#skills .proof:is(:hover,:focus-visible) span:last-child{transform:translate(2px,-2px)}}
 #skills .proof:focus-visible{outline-offset:-3px}
 #skills .proof:active{translate:0 3px;box-shadow:0 0 0 transparent}
 #skills details .fold-inner p{padding-inline:2px}
-#skills summary:hover:after,#experience .reveal:hover:after{scale:1.1}
+@media(hover:hover) and (pointer:fine){#skills summary:hover:after,#experience .reveal:hover:after{scale:1.1}}
 #skills summary:after,#experience .reveal:after{transition:rotate .34s cubic-bezier(.19,.86,.21,1.3),scale .24s}
 @media(max-width:400px){#skills .proof{font-size:14px}}
 
@@ -608,3 +610,12 @@ dialog{height:min(86svh,752px)}
 
 /* Keep page and chapter geometry stable while scrolling is locked. */
 html,dialog{scrollbar-gutter:stable}
+
+/* Native tap paint can cover an entire delegated project or SVG. */
+:where(.actionable,.visual,[role=button],.pilot,h1){-webkit-tap-highlight-color:transparent}
+@media (hover:none),(pointer:coarse){
+ dialog::backdrop,dialog.shown::backdrop{backdrop-filter:none;transition-property:background-color}
+ #work :is(.modes,.prompts) i{display:none}
+ #work :is(.modes,.prompts) button{transition:none}
+ #work :is(.modes,.prompts) button[aria-pressed=true]{background:var(--surface)}
+}
