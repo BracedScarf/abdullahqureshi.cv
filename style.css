@@ -675,3 +675,6 @@ body{background:transparent}
 .reply.typing b{animation:none}
 
 .reply>.gap-char{display:inline-block;white-space:pre}
+
+/* Repeated disclosure clicks should never start word or paragraph selection. */
+:is(#skills summary,.reveal),:is(#skills summary,.reveal) *{-webkit-user-select:none;user-select:none}
