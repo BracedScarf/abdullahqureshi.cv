@@ -167,7 +167,7 @@ html{scroll-padding-bottom:105px}.scene{margin-bottom:0;width:min(86vw,40svh,430
 
 
 @font-face{font-family:Fredoka;src:url(fredoka.woff2);font-weight:300 700;font-display:swap}
-@font-face{font-family:Caveat;src:url(caveat.woff2);font-weight:400 700;font-display:swap}
+@font-face{font-family:Caveat;src:url(hint.woff2);font-weight:700;font-display:swap}
 :root{--pen:#181320;--paper:#fff9ee;color-scheme:light;--night:var(--paper);--fire:#f84b77}
 body,header{color:var(--pen)}
 #home{--pop:#1755e4;--wash:#98cfff;--accent:#fc5489;background:var(--wash);isolation:isolate}
